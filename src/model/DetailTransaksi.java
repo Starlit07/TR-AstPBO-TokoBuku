@@ -7,6 +7,12 @@ public class DetailTransaksi {
     private int jumlah;
     private double hargaSatuan;
     private double subTotal;
+    private String kodeBarang;
+    private String namaBarang;
+    
+    public DetailTransaksi() {
+        
+    }
     
     public DetailTransaksi(int idDetail,
                             int idTransaksi,
@@ -44,5 +50,45 @@ public class DetailTransaksi {
 
     public double getSubTotal() {
         return subTotal;
+    }
+
+    public String getKodeBarang() {
+        return kodeBarang;
+    }
+
+    public String getNamaBarang() {
+        return namaBarang;
+    }
+
+    public void setIdDetail(int idDetail) {
+        this.idDetail = idDetail;
+    }
+
+    public void setIdTransaksi(int idTransaksi) {
+        this.idTransaksi = idTransaksi;
+    }
+
+    public void setIdBarang(int idBarang) {
+        this.idBarang = idBarang;
+    }
+
+    public void setJumlah(int jumlah) {
+        this.jumlah = jumlah;
+    }
+
+    public void setHargaSatuan(double hargaSatuan) {
+        this.hargaSatuan = hargaSatuan;
+    }
+
+    public void setSubTotal(double subTotal) {
+        this.subTotal = subTotal;
+    }
+
+    public void setKodeBarang(String kodeBarang) {
+        this.kodeBarang = kodeBarang;
+    }
+
+    public void setNamaBarang(String namaBarang) {
+        this.namaBarang = namaBarang;
     }
 }

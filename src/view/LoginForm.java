@@ -2,6 +2,7 @@ package view;
 
 import controller.AdminsController;
 import javax.swing.JOptionPane;
+import model.Admins;
 
 public class LoginForm extends javax.swing.JFrame {
     
@@ -12,6 +13,9 @@ public class LoginForm extends javax.swing.JFrame {
      */
     public LoginForm() {
         initComponents();
+        setTitle("Login - Kasir Toko Buku & Alat Tulis Jendela Dunia");
+        setLocationRelativeTo(null);
+        getRootPane().setDefaultButton(loginButton);
     }
 
     /**
@@ -104,18 +108,36 @@ public class LoginForm extends javax.swing.JFrame {
 
     private void usernameTextFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_usernameTextFieldActionPerformed
         // TODO add your handling code here:
+        passwordTextField.requestFocus();
         
     }//GEN-LAST:event_usernameTextFieldActionPerformed
 
     private void loginButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_loginButtonActionPerformed
         // TODO add your handling code here:
+        String username = this.usernameTextField.getText().trim();
+        String password = new String(this.passwordTextField.getPassword());
+
+        if (username.isEmpty() || password.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Username dan Password wajib diisi!", "Peringatan", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         AdminsController ac = new AdminsController();
-        boolean cl = ac.cekLogin(this.usernameTextField.getText(), this.passwordTextField.getText());
-        
-        if (cl == true) {
-            JOptionPane.showMessageDialog(this, "Login Berhasil");
-        } else {
-            JOptionPane.showMessageDialog(this, "Login Gagal");
+        Admins loggedIn = ac.login(username, password);
+
+        if (loggedIn != null) {
+            JOptionPane.showMessageDialog(this, "Login Berhasil! Selamat datang, " + loggedIn.getNamaLengkap() + ".");
+            Dashboard dash = new Dashboard(loggedIn);
+            dash.setVisible(true);
+            this.dispose();
+        } 
+        else {
+            String err = ac.getLastError();
+            if (err != null && !err.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Koneksi/Query gagal: " + err, "Error Database", JOptionPane.ERROR_MESSAGE);
+            } else {
+                JOptionPane.showMessageDialog(this, "Username atau Password salah!", "Login Gagal", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }//GEN-LAST:event_loginButtonActionPerformed
 
@@ -140,6 +162,16 @@ public class LoginForm extends javax.swing.JFrame {
         }
         //</editor-fold>
 
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(() -> new LoginForm().setVisible(true));
     }

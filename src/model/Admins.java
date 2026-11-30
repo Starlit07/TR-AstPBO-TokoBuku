@@ -4,6 +4,20 @@ public class Admins {
     private int id;
     private String username;
     private String password;
+    private String namaLengkap;
+    private String role;
+    
+    public Admins() {
+        
+    }
+
+    public Admins(int id, String username, String password, String namaLengkap, String role) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.namaLengkap = namaLengkap;
+        this.role = role;
+    }
 
     public int getId() {
         return id;
@@ -29,5 +43,23 @@ public class Admins {
         this.password = password;
     }
     
+    public String getNamaLengkap() { 
+        return namaLengkap; 
+    }
     
+    public void setNamaLengkap(String namaLengkap) { 
+        this.namaLengkap = namaLengkap; 
+    }
+    
+    public String getRole() { 
+        return role; 
+    }
+    
+    public void setRole(String role) { 
+        this.role = role; 
+    }
+    
+    public boolean isAdmin() { 
+        return "admin".equalsIgnoreCase(this.role); 
+    }
 }

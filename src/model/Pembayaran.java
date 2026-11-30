@@ -1,11 +1,18 @@
 package model;
 
+import java.sql.Timestamp;
+
 public class Pembayaran {
     private int idPembayaran;
     private int idTransaksi;
     private String metodePembayaran;
     private double jumlahBayar;
     private double kembalian;
+    private Timestamp tanggalBayar;
+    
+    public Pembayaran() {
+        
+    }
     
     public Pembayaran(int idPembayaran,
                         int idTransaksi,
@@ -37,5 +44,33 @@ public class Pembayaran {
 
     public double getKembalian() {
         return kembalian;
+    }
+
+    public Timestamp getTanggalBayar() {
+        return tanggalBayar;
+    }
+
+    public void setIdPembayaran(int idPembayaran) {
+        this.idPembayaran = idPembayaran;
+    }
+
+    public void setIdTransaksi(int idTransaksi) {
+        this.idTransaksi = idTransaksi;
+    }
+
+    public void setMetodePembayaran(String metodePembayaran) {
+        this.metodePembayaran = metodePembayaran;
+    }
+
+    public void setJumlahBayar(double jumlahBayar) {
+        this.jumlahBayar = jumlahBayar;
+    }
+
+    public void setKembalian(double kembalian) {
+        this.kembalian = kembalian;
+    }
+
+    public void setTanggalBayar(Timestamp tanggalBayar) {
+        this.tanggalBayar = tanggalBayar;
     }
 }
